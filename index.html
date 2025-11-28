@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced Alarm • Clock Stopwatch Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="panel">
+      <div class="card">
+        <div class="brand"><div class="logo">AL</div><div>
+          <div class="title">Advanced Alarm Studio</div>
+          <div class="subtitle">Clock • World time • Alarms • Stopwatch • Timer</div>
+        </div></div>
+
+        <div class="clock-big" aria-live="polite">
+          <div>
+            <div id="time" class="digital">--:--:--</div>
+            <div id="date" class="date-small">Loading date...</div>
+          </div>
+          <div style="text-align:right;min-width:140px">
+            <div class="date-small">Timezone</div>
+            <div id="tz" class="timezone">Local</div>
+            <div id="offset" class="muted" style="font-size:13px"></div>
+          </div>
+        </div>
+
+        <div class="small-grid">
+          <div class="mini">
+            <h4>World Clock</h4>
+            <div style="margin-top:8px">
+              <label for="world-city">Select city</label>
+              <select id="world-city">
+                <option value="UTC">UTC</option>
+                <option value="Europe/London">London</option>
+                <option value="America/New_York">New York</option>
+                <option value="Asia/Tokyo">Tokyo</option>
+                <option value="Africa/Addis_Ababa">Addis Ababa</option>
+              </select>
+              <div id="world-time" style="margin-top:8px;font-weight:700">--:--:--</div>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h4>Quick Timer</h4>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="quick-min" type="number" min="1" value="5" style="width:80px" />
+              <button id="quick-start">Start</button>
+            </div>
+            <div id="quick-remaining" class="muted" style="margin-top:8px">Not running</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4 style="margin:0 0 6px 0">Alarms</h4>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="alarm-time" type="time" />
+            <input id="alarm-label" type="text" placeholder="Label (e.g., Wake up)" />
+            <select id="alarm-repeat"><option value="once">Once</option><option value="daily">Daily</option></select>
+            <button id="add-alarm">Add</button>
+          </div>
+
+          <div class="alarms-list" id="alarms-list" aria-live="polite" style="margin-top:12px">
+            <!-- alarms injected here -->
+          </div>
+        </div>
+
+        <footer>Tip: You can upload a custom alarm sound and snooze alarms.</footer>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="alarms">Alarms</button>
+            <button class="tab" data-tab="stopwatch">Stopwatch</button>
+            <button class="tab" data-tab="timer">Timer</button>
+            <button class="tab" data-tab="settings">Settings</button>
+          </div>
+          <div class="row"><label for="dark">Theme</label><button id="theme-toggle" class="ghost">Toggle</button></div>
+        </div>
+
+        <div class="content">
+          <div id="tab-content">
+            <!-- ALARMS tab content (mirrors left) -->
+            <div data-panel="alarms">
+              <h3>Active Alarms</h3>
+              <div id="alarms-compact" class="alarms-list"></div>
+            </div>
+
+            <!-- STOPWATCH -->
+            <div data-panel="stopwatch" style="display:none">
+              <div class="stopwatch">
+                <div class="sw-time" id="sw-time">00:00:00.000</div>
+                <div class="row" style="margin-top:6px">
+                  <button id="sw-start">Start</button>
+                  <button id="sw-lap" class="ghost">Lap</button>
+                  <button id="sw-reset" class="ghost">Reset</button>
+                </div>
+                <div class="lap-list" id="laps"></div>
+              </div>
+            </div>
+
+            <!-- TIMER -->
+            <div data-panel="timer" style="display:none">
+              <h3>Countdown Timer</h3>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input id="timer-min" type="number" min="1" value="10" style="width:100px" />
+                <button id="timer-start">Start</button>
+                <button id="timer-stop" class="ghost">Stop</button>
+                <button id="timer-reset" class="ghost">Reset</button>
+              </div>
+              <div style="margin-top:12px;font-weight:700" id="timer-remaining">Not running</div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div data-panel="settings" style="display:none">
+              <h3>Settings</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;max-width:520px">
+                <div class="row"><label>Alarm sound</label><input id="sound-file" type="file" accept="audio/*" /></div>
+                <div class="row"><label>Snooze (minutes)</label><input id="snooze-min" type="number" min="1" value="5" style="width:100px" /></div>
+                <div class="row"><label>Volume</label><input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" /></div>
+                <div class="row"><label>Max simultaneous alarms</label><input id="max-alarms" type="number" min="1" value="5" style="width:100px" /></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
