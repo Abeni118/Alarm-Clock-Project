@@ -77,28 +77,80 @@ html,body{
     color:var(--muted);
     font-size:13px}
 
-.small-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.mini{padding:12px;border-radius:10px;background:var(--glass)}
-.mini h4{margin:0;font-size:13px}
-.timezone{font-weight:600}
+.small-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:12px}
+.mini{
+    padding:12px;
+    border-radius:10px;
+    background:var(--glass)
+}
+.mini h4{
+    margin:0;
+    font-size:13px
+}
+.timezone{
+    font-weight:600
+}
 
 /* controls */
 .controls{display:flex;gap:8px;margin-top:14px}
 button, input[type=button]{cursor:pointer;border:0;padding:10px 14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:var(--accent);font-weight:700}
-.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--muted);font-weight:600}
+.ghost{
+    background:transparent;
+    border:1px solid var(--glass-border);
+    color:var(--muted);
+    font-weight:600
+}
 
 /* right column */
-.tabs{display:flex;gap:10px;margin-bottom:12px}
-.tab{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer}
-.tab.active{border-color:var(--glass-border);color:var(--accent);box-shadow:0 6px 18px rgba(6,11,38,0.6)}
+.tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px
+}
+.tab{
+    padding:10px 14px;
+    border-radius:10px;
+    background:transparent;
+    border:1px solid transparent;
+    color:var(--muted);
+    cursor:pointer}
+.tab.active{
+    border-color:var(--glass-border);
+    color:var(--accent);
+    box-shadow:0 6px 18px rgba(6,11,38,0.6)
+}
 
 .content{display:grid;grid-template-rows:auto 1fr;gap:12px}
 
 /* Alarm list */
-.alarms-list{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;padding-right:6px}
-.alarm-item{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid var(--glass-2)}
-.alarm-meta{display:flex;gap:12px;align-items:center}
-.alarm-time{font-size:18px;font-weight:800}
+.alarms-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-height:360px;
+    overflow:auto;
+    padding-right:6px
+}
+.alarm-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px;
+    border-radius:10px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border:1px solid var(--glass-2)}
+.alarm-meta{
+    display:flex;
+    gap:12px;
+    align-items:center
+}
+.alarm-time{
+    font-size:18px;
+    font-weight:800}
 .alarm-label{
     color:var(--muted);font-size:13px}
 .switch{
